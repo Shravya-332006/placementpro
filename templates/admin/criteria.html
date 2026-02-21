@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Criteria Selection Engine</h2>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h5 class="mb-3">Set Requirements</h5>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Minimum CGPA</label>
+                        <input type="number" step="0.1" name="min_cgpa" class="form-control" placeholder="e.g. 7.5" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Branch</label>
+                        <select name="branch" class="form-select">
+                            <option value="All">All Branches</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="IS">Information Science</option>
+                            <option value="MCA">MCA</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Max Backlogs Allowed</label>
+                        <input type="number" name="max_backlogs" class="form-control" value="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm">Filter Candidates</button>
+                </form>
+            </div>
+            
+            <div class="alert alert-info small">
+                <strong>Pro Tip:</strong> Use these filters to generate a list for specific company drives like TCS or Infosys.
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="m-0">Eligible Students Found: <span class="text-primary">{{ students|length }}</span></h5>
+                    {% if students %}
+                    <button class="btn btn-success btn-sm">Export to Excel</button>
+                    {% endif %}
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>USN</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Backlogs</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td class="fw-bold">{{ student.usn }}</td>
+                                <td>{{ student.branch }}</td>
+                                <td><span class="badge bg-primary">{{ student.cgpa }}</span></td>
+                                <td>{{ student.backlogs }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">Notify</button>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="display-6 d-block mb-2">🔍</i>
+                                    Adjust filters to find eligible candidates.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

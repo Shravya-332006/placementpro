@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h4 class="mb-0">Post a Job Referral</h4>
+                    <p class="text-muted small mt-2">Share an opportunity with talented juniors</p>
+                </div>
+                <div class="card-body">
+                    <form method="POST" class="needs-validation">
+                        <!-- Job Basics -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Company Name *</label>
+                            <input type="text" class="form-control" name="company_name" required 
+                                   placeholder="e.g., Google, Microsoft">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Job Title *</label>
+                            <input type="text" class="form-control" name="job_title" required 
+                                   placeholder="e.g., Software Engineer, Data Scientist">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Job Link</label>
+                            <input type="url" class="form-control" name="job_link" 
+                                   placeholder="https://careers.company.com/job/...">
+                            <small class="text-muted">Direct link to apply on company site</small>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Job Description *</label>
+                            <textarea class="form-control" name="description" rows="4" required 
+                                      placeholder="Describe the role, responsibilities, and why you recommend it..."></textarea>
+                        </div>
+
+                        <!-- Eligibility -->
+                        <div class="section-divider my-4">
+                            <h5 class="text-primary">Eligibility Criteria</h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Minimum CGPA</label>
+                                <input type="number" class="form-control" name="min_cgpa" step="0.1" 
+                                       value="0.0" placeholder="e.g., 7.0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Eligible Branches</label>
+                                <input type="text" class="form-control" name="eligible_branches" 
+                                       placeholder="e.g., CSE, ISE, ECE (comma-separated)">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Eligible Passout Years</label>
+                            <input type="text" class="form-control" name="eligible_passout_years" 
+                                   placeholder="e.g., 2024, 2025, 2026 (comma-separated)">
+                        </div>
+
+                        <!-- Deadline -->
+                        <div class="mb-3">
+                            <label class="form-label">Application Deadline</label>
+                            <input type="datetime-local" class="form-control" name="deadline">
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="alert alert-light border" role="alert">
+                            <small>
+                                <strong>💡 Pro Tip:</strong> Be specific about eligibility requirements and provide 
+                                a direct referral link if possible. This helps juniors and shows your credibility!
+                            </small>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('alumni.referrals_list') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Post Referral</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.section-divider {
+    border-top: 1px solid #e9ecef;
+    padding-top: 2rem;
+}
+
+.section-divider h5 {
+    font-weight: 600;
+}
+</style>
+{% endblock %}

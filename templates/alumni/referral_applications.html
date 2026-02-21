@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>{{ referral.company_name }} - {{ referral.job_title }}</h2>
+            <p class="text-muted">Applications for this referral</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-info px-3 py-2">
+                {{ applications|length }} Applications
+            </span>
+        </div>
+    </div>
+
+    {% if applications %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>CGPA</th>
+                    <th>Branch</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>
+                        <strong>{{ app.student.user.full_name }}</strong>
+                    </td>
+                    <td>
+                        <a href="mailto:{{ app.student.user.email }}">{{ app.student.user.email }}</a>
+                    </td>
+                    <td>{{ "%.2f"|format(app.student.cgpa) }}</td>
+                    <td>{{ app.student.branch }}</td>
+                    <td><small class="text-muted">{{ app.applied_at.strftime('%d %b %Y') }}</small></td>
+                    <td>
+                        <select class="form-select form-select-sm status-select" data-app-id="{{ app.id }}">
+                            <option value="applied" {% if app.status == 'applied' %}selected{% endif %}>Applied</option>
+                            <option value="shortlisted" {% if app.status == 'shortlisted' %}selected{% endif %}>Shortlisted</option>
+                            <option value="rejected" {% if app.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                            <option value="offered" {% if app.status == 'offered' %}selected{% endif %}>Offered</option>
+                        </select>
+                    </td>
+                    <td>
+                        <a href="mailto:{{ app.student.user.email }}" class="btn btn-sm btn-outline-primary" title="Send email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('alumni.referrals_list') }}" class="btn btn-secondary">Back to Referrals</a>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> No applications yet for this referral.
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', function() {
+        const appId = this.dataset.appId;
+        const status = this.value;
+        
+        fetch(`/alumni/application/${appId}/update-status`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                status: status,
+                notes: ''
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show toast notification
+                const toast = document.createElement('div');
+                toast.className = 'alert alert-success alert-dismissible fade show';
+                toast.innerHTML = `Status updated successfully! <button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

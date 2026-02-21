@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h4 class="mb-0">Create Mentorship Slot</h4>
+                    <p class="text-muted small mt-2">Set your availability for mock interviews</p>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <!-- Day Selection -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Day of Week *</label>
+                            <select class="form-select" name="day_of_week" required>
+                                <option value="">Select a day...</option>
+                                {% for day in days %}
+                                <option value="{{ day }}">{{ day }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Time Selection -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Start Time *</label>
+                                <input type="time" class="form-control" name="start_time" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">End Time *</label>
+                                <input type="time" class="form-control" name="end_time" required>
+                            </div>
+                        </div>
+
+                        <!-- Session Duration -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Session Duration (minutes) *</label>
+                            <select class="form-select" name="session_duration_minutes" required>
+                                <option value="15">15 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="45">45 minutes</option>
+                                <option value="60">1 hour</option>
+                            </select>
+                            <small class="text-muted">How long each mentorship session will be</small>
+                        </div>
+
+                        <!-- Max Students -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Max Students per Slot</label>
+                            <input type="number" class="form-control" name="max_students" min="1" value="1" required>
+                            <small class="text-muted">How many students can book this slot at the same time</small>
+                        </div>
+
+                        <!-- Timezone -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Timezone</label>
+                            <select class="form-select" name="timezone">
+                                <option value="IST" selected>IST (Indian Standard Time)</option>
+                                <option value="UTC">UTC</option>
+                                <option value="EST">EST (Eastern Time)</option>
+                                <option value="PST">PST (Pacific Time)</option>
+                                <option value="GMT">GMT</option>
+                            </select>
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="alert alert-light border" role="alert">
+                            <small>
+                                <strong>📌 Example:</strong> If you set Monday 10:00-12:00 with 30-min sessions, 
+                                students can book 10:00-10:30, 10:30-11:00, 11:00-11:30, etc.
+                            </small>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('alumni.mentor_slots') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success">Create Slot</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

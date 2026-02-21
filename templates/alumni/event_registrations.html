@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Event Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>{{ event.title }}</h2>
+            <p class="text-muted">
+                <i class="fas fa-{{ 'video' if event.is_online else 'map-marker-alt' }}"></i>
+                {{ 'Online' if event.is_online else event.location }} • 
+                {{ event.event_date.strftime('%d %b %Y, %H:%M') }} • 
+                {{ event.duration_minutes }} minutes
+            </p>
+        </div>
+        <div class="col-md-4 text-end">
+            <span class="badge bg-primary px-3 py-2">
+                {{ registrations|length }}/{{ event.max_participants or '∞' }} Registered
+            </span>
+        </div>
+    </div>
+
+    <!-- Event Details -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Event Details</h5>
+                </div>
+                <div class="card-body">
+                    {% if event.description %}
+                    <h6>Description</h6>
+                    <p>{{ event.description }}</p>
+                    {% endif %}
+
+                    {% if event.agenda %}
+                    <h6>Agenda</h6>
+                    <p>{{ event.agenda }}</p>
+                    {% endif %}
+
+                    {% if event.meeting_link %}
+                    <div class="alert alert-info">
+                        <strong>Meeting Link:</strong>
+                        <a href="{{ event.meeting_link }}" target="_blank" class="alert-link">
+                            {{ event.meeting_link }}
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">Organizer</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                border-radius: 50%; margin: 0 auto mb-3; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h6>{{ event.organizer.user.full_name }}</h6>
+                    <p class="text-muted small">{{ event.organizer.current_designation }}</p>
+                    <p class="text-muted small fw-bold">{{ event.organizer.current_company }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registrations -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom">
+            <h5 class="mb-0">Registered Attendees ({{ registrations|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if registrations %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                        <tr>
+                            <td>{{ reg.attendee.user.full_name }}</td>
+                            <td><a href="mailto:{{ reg.attendee.user.email }}">{{ reg.attendee.user.email }}</a></td>
+                            <td>{{ reg.attendee.branch }}</td>
+                            <td>{{ "%.2f"|format(reg.attendee.cgpa) }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if reg.status == 'registered' else 'info' }}">
+                                    {{ reg.status.title() }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No registrations yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="mt-4">
+        <a href="{{ url_for('alumni.networking_events') }}" class="btn btn-secondary">Back to Events</a>
+    </div>
+</div>
+{% endblock %}

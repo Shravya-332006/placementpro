@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Mentorship Slots</h2>
+            <p class="text-muted">Manage your availability for mock interviews and mentoring</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('alumni.create_mentor_slot') }}" class="btn btn-success">
+                <i class="fas fa-plus"></i> Add Slot
+            </a>
+        </div>
+    </div>
+
+    {% if slots %}
+    <div class="row g-3">
+        {% for slot in slots %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title">{{ slot.day_of_week }}</h5>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-clock"></i> {{ slot.start_time }} - {{ slot.end_time }}
+                            </p>
+                        </div>
+                        <span class="badge bg-{{ 'success' if slot.is_available else 'secondary' }}">
+                            {{ 'Available' if slot.is_available else 'Unavailable' }}
+                        </span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-auto">
+                            <small class="badge bg-light text-dark">
+                                <i class="fas fa-hourglass-half"></i> {{ slot.session_duration_minutes }}min sessions
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <small class="badge bg-light text-dark">
+                                <i class="fas fa-users"></i> Max {{ slot.max_students }} student{{ 's' if slot.max_students != 1 else '' }}
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <small class="badge bg-light text-dark">
+                                <i class="fas fa-globe"></i> {{ slot.timezone }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Booking Count -->
+                    <div class="alert alert-light mb-3">
+                        <small>
+                            <strong>{{ slot.bookings|length }}</strong> booking{{ 's' if slot.bookings|length != 1 else '' }} scheduled
+                        </small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button onclick="deleteSlot(this)" data-slot-id="{{ slot.id }}" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-trash"></i> Delete Slot
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> You haven't added any mentorship slots yet.
+        <a href="{{ url_for('alumni.create_mentor_slot') }}" class="alert-link">Create your first slot</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function deleteSlot(button) {
+    const slotId = button.getAttribute('data-slot-id');
+    if (confirm('Are you sure you want to delete this slot?')) {
+        fetch(`/alumni/mentorship/slot/${slotId}/delete`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error: ' + data.error);
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

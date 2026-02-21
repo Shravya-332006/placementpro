@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Job Referrals</h2>
+            <p class="text-muted">Opportunities you've shared with juniors</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('alumni.create_referral') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Post New Referral
+            </a>
+        </div>
+    </div>
+
+    {% if referrals %}
+    <div class="row g-3">
+        {% for referral in referrals %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="card-title text-primary">{{ referral.company_name }}</h5>
+                            <p class="text-muted mb-0">{{ referral.job_title }}</p>
+                        </div>
+                        <span class="badge bg-{{ 'success' if referral.is_active else 'secondary' }}">
+                            {{ 'Active' if referral.is_active else 'Inactive' }}
+                        </span>
+                    </div>
+
+                    <p class="card-text small">{{ referral.description[:100] }}...</p>
+
+                    <!-- Key Details -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-auto">
+                            <small class="badge bg-light text-dark">
+                                <i class="fas fa-graduation-cap"></i> Min: {{ referral.min_cgpa }} CGPA
+                            </small>
+                        </div>
+                        <div class="col-auto">
+                            <small class="badge bg-light text-dark">
+                                <i class="fas fa-users"></i> {{ referral.applications_count }} Applications
+                            </small>
+                        </div>
+                        {% if referral.deadline %}
+                        <div class="col-auto">
+                            <small class="badge bg-warning text-dark">
+                                <i class="fas fa-calendar"></i> Deadline: {{ referral.deadline.strftime('%d %b %Y') }}
+                            </small>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('alumni.referral_applications', referral_id=referral.id) }}" 
+                           class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-list"></i> View Applications ({{ referral.applications_count }})
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-muted small">
+                    Posted {{ referral.posted_at.strftime('%d %b %Y') }} • {{ referral.views_count }} views
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        <i class="fas fa-info-circle"></i> You haven't posted any job referrals yet.
+        <a href="{{ url_for('alumni.create_referral') }}" class="alert-link">Post your first referral</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

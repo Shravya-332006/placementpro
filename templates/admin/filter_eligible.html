@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <h2 class="bg-dark text-white p-3 rounded">🔍 Eligible Students for {{ drive.company_name }}</h2>
+            <small class="text-muted">{{ drive.position }} | {{ drive.package }}</small>
+        </div>
+        <div class="col-md-4 text-end">
+            <h3 class="bg-info text-white p-3 rounded">
+                👥 {{ count }} Eligible Students
+            </h3>
+        </div>
+    </div>
+
+    <!-- Eligibility Criteria Summary -->
+    <div class="card mb-4 border-success">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">📋 Applied Criteria</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>10th %:</strong> ≥ {{ criteria.min_tenth_percentage }}%</p>
+                    <p><strong>12th %:</strong> ≥ {{ criteria.min_twelfth_percentage }}%</p>
+                    <p><strong>CGPA:</strong> ≥ {{ criteria.min_cgpa }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Backlogs:</strong> ≤ {{ criteria.max_backlogs }}</p>
+                    <p><strong>Branches:</strong> {{ criteria.eligible_branches }}</p>
+                    <p><strong>Passout Years:</strong> {{ criteria.eligible_passout_years }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eligible Students Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">✅ Eligible Candidates</h5>
+        </div>
+        <div class="card-body">
+            {% if eligible_students %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>USN</th>
+                                <th>Name</th>
+                                <th>Branch</th>
+                                <th>10th %</th>
+                                <th>12th %</th>
+                                <th>CGPA</th>
+                                <th>Backlogs</th>
+                                <th>Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in eligible_students %}
+                            <tr>
+                                <td><strong>{{ student.usn }}</strong></td>
+                                <td>{{ student.user.full_name }}</td>
+                                <td>{{ student.branch }}</td>
+                                <td>{{ student.tenth_percentage }}%</td>
+                                <td>{{ student.twelfth_percentage }}%</td>
+                                <td><span class="badge bg-success">{{ student.cgpa }}</span></td>
+                                <td>{{ student.backlogs }}</td>
+                                <td>{{ student.passout_year }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4">
+                    <form method="POST" action="/admin/notify-eligible/{{ drive.id }}">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            📧 Send Eligibility Notifications to All
+                        </button>
+                        <a href="/admin/schedule-interviews/{{ drive.id }}" class="btn btn-warning btn-lg">
+                            📅 Schedule Interviews
+                        </a>
+                        <a href="/admin/dashboard" class="btn btn-secondary btn-lg">
+                            Back to Dashboard
+                        </a>
+                    </form>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    <strong>⚠️ No eligible students found</strong> with the applied criteria.
+                    <a href="/admin/set-criteria/{{ drive.id }}" class="btn btn-sm btn-warning ms-2">Adjust Criteria</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

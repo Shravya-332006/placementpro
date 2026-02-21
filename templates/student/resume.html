@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <h2 class="mb-0">Resume Wizard</h2>
+                    <p class="small opacity-75 mb-0">Generate your standardized Yenepoya Institute of Technology resume</p>
+                </div>
+                <div class="card-body p-5">
+                    <div class="border p-4 mb-4 bg-light rounded">
+                        <h4 class="text-center text-uppercase fw-bold">{{ student.user.full_name if student.user else 'N/A' }}</h4>
+                        <p class="text-center border-bottom pb-2">{{ student.branch if student.branch else 'N/A' }} | {{ student.usn if student.usn else 'N/A' }} | CGPA: {{ student.cgpa if student.cgpa else 0.0 }}</p>
+                        
+                        <div class="mt-3">
+                            <h6 class="fw-bold text-primary">ACADEMIC PROFILE</h6>
+                            <ul class="small">
+                                <li><strong>College:</strong> Yenepoya Institute of Technology</li>
+                                <li><strong>Current CGPA:</strong> {{ student.cgpa }}</li>
+                                <li><strong>Active Backlogs:</strong> {{ student.backlogs }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning small">
+                        <strong>Note:</strong> This resume uses the official college branding and format approved by the TPO.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('generate_resume_pdf') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-file-earmark-pdf"></i> Download Official PDF
+                        </a>
+                        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Return to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

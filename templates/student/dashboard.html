@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="student-dashboard">
+
+    <div class="mb-4">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <strong>🤖 New:</strong> Try the PlacementBot at the bottom-right. Type <code>check my eligibility</code> for instant results.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left: Live Feed -->
+        <div class="col-lg-8">
+            <div class="card highlight-card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <h4 class="mb-0">Live Job Feed</h4>
+                            <p class="small text-muted mb-0">Opportunities matched to your profile</p>
+                        </div>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-outline-secondary">View All</a>
+                        </div>
+                    </div>
+
+                    {% if not student %}
+                        <div class="alert alert-warning">Please complete your <a href="/student/profile">profile</a> to see personalized job listings.</div>
+                    {% else %}
+                        {% if eligible_drives and eligible_drives|length > 0 %}
+                            <div class="list-group">
+                                {% for item in eligible_drives %}
+                                <div class="list-group-item job-card d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="company-logo-placeholder">
+                                           
+                                        </div>
+                                        <div>
+                                            <div class="job-title">{{ item.drive.company_name }} <span class="job-role">— {{ item.drive.position }}</span></div>
+                                            <div class="job-meta small text-muted">Package: {{ item.drive.package }} • {{ item.drive.drive_date.strftime('%Y-%m-%d') }}</div>
+                                            <div class="job-criteria small text-muted">Criteria: {{ item.criteria.min_cgpa }} CGPA • {{ item.criteria.min_tenth_percentage }}% • {{ item.criteria.min_twelfth_percentage }}%</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column align-items-end">
+                                        <div class="status-pills">
+                                            <span class="status-badge aptitude">Aptitude</span>
+                                            <span class="status-badge interview">Interview</span>
+                                        </div>
+                                        <a href="{{ url_for('apply_for_drive', drive_id=item.drive.id) }}" class="btn btn-primary btn-sm mt-2">Apply Now</a>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">No current drives match your profile. Update your profile to increase eligibility.</div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Profile, Resume, Status -->
+        <div class="col-lg-4">
+            <div class="card role-card mb-3 shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="role-icon profile-icon">👤</div>
+                    <div>
+                        <h5 class="mb-1">Student Profile</h5>
+                        <p class="small text-muted mb-2">{% if student %}Update your profile information{% else %}Create your student profile{% endif %}</p>
+                        <a href="/student/profile" class="btn btn-sm btn-outline-primary">{% if student %}Edit Profile{% else %}Create Profile{% endif %}</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card role-card mb-3 shadow-sm border-0">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="role-icon resume-icon">📄</div>
+                    <div>
+                        <h5 class="mb-1">Resume Builder</h5>
+                        <p class="small text-muted mb-2">Create a professional resume with your achievements.</p>
+                        <a href="/student/resume/builder" class="btn btn-sm btn-outline-primary">✏️ Build Resume</a>
+                        <a href="/student/resume/preview" class="btn btn-sm btn-outline-secondary ms-2">👁️ Preview</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card status-card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="mb-3">Application Status</h6>
+                    <ul class="status-list list-unstyled mb-0">
+                        <li class="d-flex justify-content-between align-items-center mb-2">Infosys <span class="status-pill aptitude">Aptitude</span></li>
+                        <li class="d-flex justify-content-between align-items-center mb-2">Wipro <span class="status-pill interview">Interview</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4 shadow-sm border-left border-success border-3" style="border-left: 4px solid #198754 !important;">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">💡 How to Use PlacementBot</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="fw-bold">🎯 Check Your Eligibility</h6>
+                <ol>
+                    <li>Type: <code>check my eligibility</code></li>
+                    <li>Send details: <code>eligibility | CSE | 75 | 85 | 8.5 | 0 | 2026</code></li>
+                    <li>Get instant results!</li>
+                </ol>
+            </div>
+            <div class="col-md-6">
+                <h6 class="fw-bold">🏢 Learn About Companies</h6>
+                <p>Just type the company name:</p>
+                <ul>
+                    <li><code>TCS</code> - Shows criteria & package</li>
+                    <li><code>Infosys</code> - Full details</li>
+                    <li><code>Wipro</code>, <code>Accenture</code>, <code>Cognizant</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

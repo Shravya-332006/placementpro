@@ -1,0 +1,976 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .resume-builder-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .section-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+    }
+    
+    .section-header:hover {
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .section-content {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+        margin-bottom: 20px;
+    }
+    
+    .section-content.collapsed {
+        display: none;
+    }
+    
+    .add-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+    
+    .add-btn:hover {
+        background: #218838;
+    }
+    
+    .entry-box {
+        background: white;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        border: 1px solid #dee2e6;
+    }
+    
+    .remove-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        float: right;
+    }
+    
+    .remove-btn:hover {
+        background: #c82333;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+    
+    .form-section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+    
+    .row-spacing {
+        margin-bottom: 15px;
+    }
+    
+    .progress-bar {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        height: 4px;
+        border-radius: 2px;
+    }
+    
+    .btn-group-bottom {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+    }
+    
+    .btn-primary-custom {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        flex: 1;
+    }
+    
+    .btn-primary-custom:hover {
+        background: #5568d3;
+    }
+    
+    .btn-secondary-custom {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        flex: 1;
+    }
+    
+    .btn-secondary-custom:hover {
+        background: #5a6268;
+    }
+    
+    .info-box {
+        background: #e7f3ff;
+        border-left: 4px solid #2196F3;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+    
+    .info-box strong {
+        color: #1565c0;
+    }
+    
+    textarea {
+        resize: vertical;
+    }
+</style>
+
+<div class="resume-builder-container">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white p-4">
+            <h2 class="mb-0">📄 Professional Resume Builder</h2>
+            <small>Build your professional resume with all your achievements and skills</small>
+        </div>
+        
+        <div class="card-body p-4">
+            <div class="info-box">
+                <strong>💡 Tip:</strong> Fill in as many sections as possible. This helps create a comprehensive resume that you can download or share with recruiters.
+            </div>
+            
+            <form method="POST" id="resumeForm">
+                <!-- CONTACT & PERSONAL SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>👤 Contact & Personal Information</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">How recruiters will contact you</div>
+                    
+                    <div class="row row-spacing">
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" 
+                                   placeholder="e.g., +91-9876543210"
+                                   value="{{ student.phone if student else '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" 
+                                   placeholder="{{ current_user.email }}" 
+                                   disabled>
+                            <small class="text-muted">Registered email (auto-filled)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row row-spacing">
+                        <div class="col-md-6">
+                            <label class="form-label">LinkedIn Profile URL</label>
+                            <input type="url" name="linkedin_url" class="form-control" 
+                                   placeholder="https://linkedin.com/in/yourprofile"
+                                   value="{{ student.linkedin_url if student else '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">GitHub Profile URL</label>
+                            <input type="url" name="github_url" class="form-control" 
+                                   placeholder="https://github.com/yourprofile"
+                                   value="{{ student.github_url if student else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row row-spacing">
+                        <div class="col-md-6">
+                            <label class="form-label">Portfolio Website</label>
+                            <input type="url" name="portfolio_url" class="form-control" 
+                                   placeholder="https://yourportfolio.com"
+                                   value="{{ student.portfolio_url if student else '' }}">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROFESSIONAL SUMMARY SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>⭐ Professional Summary</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Brief overview of your professional profile</div>
+                    
+                    <div class="row-spacing">
+                        <label class="form-label">Write a brief professional summary (2-3 lines)</label>
+                        <textarea name="professional_summary" class="form-control" rows="3" 
+                                  placeholder="Example: Passionate software developer with expertise in Python and web development. Strong problem-solving skills with proven experience in building scalable applications. Eager to contribute to a dynamic team.">{{ student.professional_summary if student else '' }}</textarea>
+                        <small class="text-muted">Optional but recommended for professional resumes</small>
+                    </div>
+                </div>
+
+                <!-- EDUCATION SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🎓 Education</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Add your education history (most recent first)</div>
+                    <div id="educationContainer">
+                        {% if student and student.additional_education %}
+                            {% for edu in (student.additional_education | fromjson) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Degree / Course</label>
+                                        <input type="text" class="form-control edu-degree" value="{{ edu.degree }}" placeholder="e.g., B.E. Computer Science">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Institution</label>
+                                        <input type="text" class="form-control edu-institution" value="{{ edu.institution }}" placeholder="e.g., YIT">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top:10px;">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Start Year</label>
+                                        <input type="number" class="form-control edu-start" value="{{ edu.start_year }}" placeholder="2022">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">End Year</label>
+                                        <input type="number" class="form-control edu-end" value="{{ edu.end_year }}" placeholder="2026">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Grade / CGPA</label>
+                                        <input type="text" class="form-control edu-grade" value="{{ edu.grade }}" placeholder="e.g., 8.5 / 10">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+                </div>
+                
+                <!-- WORK EXPERIENCE SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>💼 Work Experience</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Add your work experience (optional)</div>
+                    <div id="workExperienceContainer">
+                        {% if student and student.work_experience %}
+                            {% for exp in (student.work_experience | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Job Title</label>
+                                        <input type="text" class="form-control work-title" value="{{ exp.title }}" placeholder="e.g., Senior Developer">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control work-company" value="{{ exp.company }}" placeholder="e.g., Google">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top: 10px;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Duration (e.g., Jan 2022 - Present)</label>
+                                        <input type="text" class="form-control work-duration" value="{{ exp.duration }}" placeholder="Jan 2022 - Present">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Job Description / Responsibilities</label>
+                                    <textarea class="form-control work-description" rows="2" placeholder="• Developed features&#10;• Led team">{{ exp.description }}</textarea>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Default empty work experience entry -->
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Job Title</label>
+                                        <input type="text" class="form-control work-title" placeholder="e.g., Senior Developer">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control work-company" placeholder="e.g., Google">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top: 10px;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Duration (e.g., Jan 2022 - Present)</label>
+                                        <input type="text" class="form-control work-duration" placeholder="Jan 2022 - Present">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Job Description / Responsibilities</label>
+                                    <textarea class="form-control work-description" rows="2" placeholder="• Developed features&#10;• Led team"></textarea>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addWorkExperience()">+ Add More Experience</button>
+                </div>
+                
+                <!-- INTERNSHIP SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🎓 Internships</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Add your internship experiences (optional)</div>
+                    <div id="internshipContainer">
+                        {% if student and student.internships %}
+                            {% for intern in (student.internships | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Internship Title</label>
+                                        <input type="text" class="form-control intern-title" value="{{ intern.title }}" placeholder="e.g., Software Engineering Intern">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control intern-company" value="{{ intern.company }}" placeholder="e.g., Microsoft">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top: 10px;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Duration (e.g., Jun 2023 - Aug 2023)</label>
+                                        <input type="text" class="form-control intern-duration" value="{{ intern.duration }}" placeholder="Jun 2023 - Aug 2023">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Internship Description / Learnings</label>
+                                    <textarea class="form-control intern-description" rows="2" placeholder="• Learned X technology&#10;• Completed Y project">{{ intern.description }}</textarea>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Default empty internship entry -->
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Internship Title</label>
+                                        <input type="text" class="form-control intern-title" placeholder="e.g., Software Engineering Intern">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control intern-company" placeholder="e.g., Microsoft">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top: 10px;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Duration (e.g., Jun 2023 - Aug 2023)</label>
+                                        <input type="text" class="form-control intern-duration" placeholder="Jun 2023 - Aug 2023">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Internship Description / Learnings</label>
+                                    <textarea class="form-control intern-description" rows="2" placeholder="• Learned X technology&#10;• Completed Y project"></textarea>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addInternship()">+ Add More Internship</button>
+                </div>
+                
+                <!-- PROJECTS SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🚀 Projects & Achievements</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Showcase your projects and achievements (optional)</div>
+                    <div id="projectsContainer">
+                        {% if student and student.detailed_projects %}
+                            {% for proj in (student.detailed_projects | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Project Name</label>
+                                        <input type="text" class="form-control proj-name" value="{{ proj.name }}" placeholder="e.g., E-commerce Platform">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Technologies Used</label>
+                                        <input type="text" class="form-control proj-tech" value="{{ proj.technologies }}" placeholder="e.g., Python, Flask, PostgreSQL">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Project Description</label>
+                                    <textarea class="form-control proj-description" rows="2" placeholder="Brief description of what the project does">{{ proj.description }}</textarea>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Project Link (GitHub or Demo)</label>
+                                    <input type="url" class="form-control proj-link" value="{{ proj.link }}" placeholder="https://github.com/yourrepo">
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Default empty project entry -->
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Project Name</label>
+                                        <input type="text" class="form-control proj-name" placeholder="e.g., E-commerce Platform">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Technologies Used</label>
+                                        <input type="text" class="form-control proj-tech" placeholder="e.g., Python, Flask, PostgreSQL">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Project Description</label>
+                                    <textarea class="form-control proj-description" rows="2" placeholder="Brief description of what the project does"></textarea>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Project Link (GitHub or Demo)</label>
+                                    <input type="url" class="form-control proj-link" placeholder="https://github.com/yourrepo">
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addProject()">+ Add More Project</button>
+                </div>
+                
+                <!-- SKILLS SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🛠️ Technical Skills</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">List your technical skills by category</div>
+                    <div id="skillsContainer">
+                        {% if student and student.technical_skills %}
+                            {% for skill in (student.technical_skills | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Skill Category</label>
+                                        <input type="text" class="form-control skill-category" placeholder="e.g., Languages, Frameworks">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">Skills (comma-separated)</label>
+                                        <input type="text" class="form-control skill-items" placeholder="e.g., Python, Java, C++">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addSkill()">+ Add Skill Category</button>
+                </div>
+                
+                <!-- CERTIFICATIONS SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>📜 Certifications & Courses</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Add your professional certifications and online courses</div>
+                    <div id="certificationsContainer">
+                        {% if student and student.detailed_certifications %}
+                            {% for cert in (student.detailed_certifications | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Certification Name</label>
+                                        <input type="text" class="form-control cert-name" placeholder="e.g., AWS Certified Solutions Architect">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Issuing Organization</label>
+                                        <input type="text" class="form-control cert-issuer" placeholder="e.g., Amazon Web Services">
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top: 10px;">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Date Obtained</label>
+                                        <input type="month" class="form-control cert-date">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Certificate URL (Optional)</label>
+                                        <input type="url" class="form-control cert-url" placeholder="https://...">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addCertification()">+ Add Certification</button>
+                </div>
+                
+                <!-- LANGUAGES SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🌐 Languages</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Languages you speak and your proficiency level</div>
+                    <div id="languagesContainer">
+                        {% if student and student.languages %}
+                            {% for lang in (student.languages | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Language</label>
+                                        <input type="text" class="form-control lang-name" placeholder="e.g., English, Hindi, Kannada">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Proficiency Level</label>
+                                        <select class="form-control lang-level">
+                                            <option value="">Select proficiency</option>
+                                            <option value="Native">Native/Fluent</option>
+                                            <option value="Fluent">Fluent</option>
+                                            <option value="Intermediate">Intermediate</option>
+                                            <option value="Beginner">Beginner</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addLanguage()">+ Add Language</button>
+                </div>
+                
+                <!-- ACHIEVEMENTS SECTION -->
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🏆 Awards & Achievements</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-section-title">Notable awards, recognitions, and achievements</div>
+                    <div id="achievementsContainer">
+                        {% if student and student.achievements %}
+                            {% for ach in (student.achievements | safe) %}
+                            <div class="entry-box">
+                                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label class="form-label">Achievement Title</label>
+                                        <input type="text" class="form-control ach-title" placeholder="e.g., Best Project Award">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Year</label>
+                                        <input type="number" class="form-control ach-year" placeholder="2023" min="2000" max="2099">
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control ach-description" rows="2" placeholder="Brief description of the achievement"></textarea>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <button type="button" class="add-btn" onclick="addAchievement()">+ Add Achievement</button>
+                </div>
+                
+                <!-- SUBMIT BUTTONS -->
+                <div class="btn-group-bottom">
+                    <button type="submit" class="btn-primary-custom">💾 Save Resume Data</button>
+                    <a href="/student/resume/preview" class="btn-secondary-custom" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">👁️ Preview Resume</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle section visibility
+    function toggleSection(header) {
+        const content = header.nextElementSibling;
+        content.classList.toggle('collapsed');
+        const arrow = header.querySelector('span:last-child');
+        arrow.textContent = content.classList.contains('collapsed') ? '▶' : '▼';
+    }
+    
+    // Remove entry from any container
+    function removeEntry(btn) {
+        btn.closest('.entry-box').remove();
+    }
+    
+    // Add Work Experience
+    function addWorkExperience() {
+        const container = document.getElementById('workExperienceContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Job Title</label>
+                        <input type="text" class="form-control work-title" placeholder="e.g., Senior Developer">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-control work-company" placeholder="e.g., Google">
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="col-md-6">
+                        <label class="form-label">Duration (e.g., Jan 2022 - Present)</label>
+                        <input type="text" class="form-control work-duration" placeholder="Jan 2022 - Present">
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label class="form-label">Job Description / Responsibilities</label>
+                    <textarea class="form-control work-description" rows="2" placeholder="• Developed features&#10;• Led team"></textarea>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Internship
+    function addInternship() {
+        const container = document.getElementById('internshipContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Internship Title</label>
+                        <input type="text" class="form-control intern-title" placeholder="e.g., Software Engineering Intern">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-control intern-company" placeholder="e.g., Microsoft">
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="col-md-6">
+                        <label class="form-label">Duration (e.g., Jun 2023 - Aug 2023)</label>
+                        <input type="text" class="form-control intern-duration" placeholder="Jun 2023 - Aug 2023">
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label class="form-label">Internship Description / Learnings</label>
+                    <textarea class="form-control intern-description" rows="2" placeholder="• Learned X technology&#10;• Completed Y project"></textarea>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Project
+    function addProject() {
+        const container = document.getElementById('projectsContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Project Name</label>
+                        <input type="text" class="form-control proj-name" placeholder="e.g., E-commerce Platform">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Technologies Used</label>
+                        <input type="text" class="form-control proj-tech" placeholder="e.g., Python, Flask, PostgreSQL">
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label class="form-label">Project Description</label>
+                    <textarea class="form-control proj-description" rows="2" placeholder="Brief description of what the project does"></textarea>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label class="form-label">Project Link (GitHub or Demo)</label>
+                    <input type="url" class="form-control proj-link" placeholder="https://github.com/yourrepo">
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Skill
+    function addSkill() {
+        const container = document.getElementById('skillsContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Skill Category</label>
+                        <input type="text" class="form-control skill-category" placeholder="e.g., Languages, Frameworks">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Skills (comma-separated)</label>
+                        <input type="text" class="form-control skill-items" placeholder="e.g., Python, Java, C++">
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Certification
+    function addCertification() {
+        const container = document.getElementById('certificationsContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Certification Name</label>
+                        <input type="text" class="form-control cert-name" placeholder="e.g., AWS Certified Solutions Architect">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Issuing Organization</label>
+                        <input type="text" class="form-control cert-issuer" placeholder="e.g., Amazon Web Services">
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <div class="col-md-6">
+                        <label class="form-label">Date Obtained</label>
+                        <input type="month" class="form-control cert-date">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Certificate URL (Optional)</label>
+                        <input type="url" class="form-control cert-url" placeholder="https://...">
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Language
+    function addLanguage() {
+        const container = document.getElementById('languagesContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Language</label>
+                        <input type="text" class="form-control lang-name" placeholder="e.g., English, Hindi, Kannada">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Proficiency Level</label>
+                        <select class="form-control lang-level">
+                            <option value="">Select proficiency</option>
+                            <option value="Native">Native/Fluent</option>
+                            <option value="Fluent">Fluent</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Beginner">Beginner</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Add Achievement
+    function addAchievement() {
+        const container = document.getElementById('achievementsContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label class="form-label">Achievement Title</label>
+                        <input type="text" class="form-control ach-title" placeholder="e.g., Best Project Award">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Year</label>
+                        <input type="number" class="form-control ach-year" placeholder="2023" min="2000" max="2099">
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control ach-description" rows="2" placeholder="Brief description of the achievement"></textarea>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+
+    // Add Education
+    function addEducation() {
+        const container = document.getElementById('educationContainer');
+        const html = `
+            <div class="entry-box">
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">✕ Remove</button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Degree / Course</label>
+                        <input type="text" class="form-control edu-degree" placeholder="e.g., B.E. Computer Science">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Institution</label>
+                        <input type="text" class="form-control edu-institution" placeholder="e.g., YIT">
+                    </div>
+                </div>
+                <div class="row" style="margin-top:10px;">
+                    <div class="col-md-4">
+                        <label class="form-label">Start Year</label>
+                        <input type="number" class="form-control edu-start" placeholder="2022">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">End Year</label>
+                        <input type="number" class="form-control edu-end" placeholder="2026">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Grade / CGPA</label>
+                        <input type="text" class="form-control edu-grade" placeholder="e.g., 8.5 / 10">
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+    
+    // Form submission
+    document.getElementById('resumeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Collect all data
+        const formData = new FormData(this);
+        
+        // Collect work experience
+        const workExperienceList = [];
+        document.querySelectorAll('#workExperienceContainer .entry-box').forEach(box => {
+            workExperienceList.push({
+                title: box.querySelector('.work-title').value,
+                company: box.querySelector('.work-company').value,
+                duration: box.querySelector('.work-duration').value,
+                description: box.querySelector('.work-description').value
+            });
+        });
+        formData.append('work_experience', JSON.stringify(workExperienceList));
+        
+        // Collect internships
+        const internshipList = [];
+        document.querySelectorAll('#internshipContainer .entry-box').forEach(box => {
+            internshipList.push({
+                title: box.querySelector('.intern-title').value,
+                company: box.querySelector('.intern-company').value,
+                duration: box.querySelector('.intern-duration').value,
+                description: box.querySelector('.intern-description').value
+            });
+        });
+        formData.append('internships', JSON.stringify(internshipList));
+        
+        // Collect projects
+        const projectList = [];
+        document.querySelectorAll('#projectsContainer .entry-box').forEach(box => {
+            projectList.push({
+                name: box.querySelector('.proj-name').value,
+                technologies: box.querySelector('.proj-tech').value,
+                description: box.querySelector('.proj-description').value,
+                link: box.querySelector('.proj-link').value
+            });
+        });
+        formData.append('detailed_projects', JSON.stringify(projectList));
+        
+        // Collect education
+        const educationList = [];
+        document.querySelectorAll('#educationContainer .entry-box').forEach(box => {
+            educationList.push({
+                degree: box.querySelector('.edu-degree').value,
+                institution: box.querySelector('.edu-institution').value,
+                start_year: box.querySelector('.edu-start').value,
+                end_year: box.querySelector('.edu-end').value,
+                grade: box.querySelector('.edu-grade').value
+            });
+        });
+        formData.append('additional_education', JSON.stringify(educationList));
+        
+        // Collect skills
+        const skillsList = [];
+        document.querySelectorAll('#skillsContainer .entry-box').forEach(box => {
+            skillsList.push({
+                category: box.querySelector('.skill-category').value,
+                skills: box.querySelector('.skill-items').value
+            });
+        });
+        formData.append('technical_skills', JSON.stringify(skillsList));
+        
+        // Collect certifications
+        const certList = [];
+        document.querySelectorAll('#certificationsContainer .entry-box').forEach(box => {
+            certList.push({
+                name: box.querySelector('.cert-name').value,
+                issuer: box.querySelector('.cert-issuer').value,
+                date: box.querySelector('.cert-date').value,
+                url: box.querySelector('.cert-url').value
+            });
+        });
+        formData.append('detailed_certifications', JSON.stringify(certList));
+        
+        // Collect languages
+        const langList = [];
+        document.querySelectorAll('#languagesContainer .entry-box').forEach(box => {
+            langList.push({
+                name: box.querySelector('.lang-name').value,
+                proficiency: box.querySelector('.lang-level').value
+            });
+        });
+        formData.append('languages', JSON.stringify(langList));
+        
+        // Collect achievements
+        const achList = [];
+        document.querySelectorAll('#achievementsContainer .entry-box').forEach(box => {
+            achList.push({
+                title: box.querySelector('.ach-title').value,
+                year: box.querySelector('.ach-year').value,
+                description: box.querySelector('.ach-description').value
+            });
+        });
+        formData.append('achievements', JSON.stringify(achList));
+        
+        // Submit form
+        fetch('/student/resume/save', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Resume saved successfully!');
+                // Optionally redirect to preview
+                // window.location.href = '/student/resume/preview';
+            } else {
+                alert('❌ Error: ' + (data.message || 'Failed to save resume'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('❌ An error occurred while saving');
+        });
+    });
+</script>
+
+{% endblock %}

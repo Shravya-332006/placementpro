@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h4 class="mb-0">Edit Alumni Profile</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" class="needs-validation">
+                        <!-- Professional Information -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary">Professional Information</h5>
+                            <hr>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Current Company</label>
+                                <input type="text" class="form-control" name="current_company" 
+                                       value="{{ alumni_profile.current_company or '' }}" placeholder="e.g., Google">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Designation</label>
+                                <input type="text" class="form-control" name="current_designation" 
+                                       value="{{ alumni_profile.current_designation or '' }}" placeholder="e.g., Senior Software Engineer">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Current CTC/Salary</label>
+                                <input type="text" class="form-control" name="current_ctc" 
+                                       value="{{ alumni_profile.current_ctc or '' }}" placeholder="e.g., 15 LPA">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Years of Experience</label>
+                                <input type="number" class="form-control" name="years_of_experience" min="0" 
+                                       value="{{ alumni_profile.years_of_experience or 0 }}">
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary">Contact Information</h5>
+                            <hr>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" name="phone" 
+                                       value="{{ alumni_profile.phone or '' }}" placeholder="10-digit number">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="{{ current_user.email }}" disabled>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">LinkedIn URL</label>
+                                <input type="url" class="form-control" name="linkedin_url" 
+                                       value="{{ alumni_profile.linkedin_url or '' }}" 
+                                       placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Portfolio/Website</label>
+                                <input type="url" class="form-control" name="portfolio_url" 
+                                       value="{{ alumni_profile.portfolio_url or '' }}" 
+                                       placeholder="https://yourportfolio.com">
+                            </div>
+                        </div>
+
+                        <!-- Bio & Description -->
+                        <div class="mb-3">
+                            <label class="form-label">Bio/About</label>
+                            <textarea class="form-control" name="bio" rows="4" 
+                                      placeholder="Tell juniors about yourself, your journey, and what you can help with...">{{ alumni_profile.bio or '' }}</textarea>
+                            <small class="text-muted">Share your career journey and mentorship interests</small>
+                        </div>
+
+                        <!-- Roles & Permissions -->
+                        <div class="section-header mb-3 mt-4">
+                            <h5 class="text-primary">Roles & Interests</h5>
+                            <hr>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="is_mentor" id="is_mentor"
+                                           {% if alumni_profile.is_mentor %}checked{% endif %}>
+                                    <label class="form-check-label" for="is_mentor">
+                                        <strong>Become a Mentor</strong>
+                                        <br>
+                                        <small class="text-muted">Help juniors with interviews & guidance</small>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="is_referrer" id="is_referrer"
+                                           {% if alumni_profile.is_referrer %}checked{% endif %}>
+                                    <label class="form-check-label" for="is_referrer">
+                                        <strong>Post Job Referrals</strong>
+                                        <br>
+                                        <small class="text-muted">Share opportunities with juniors</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5">
+                            <a href="{{ url_for('alumni.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Tips -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">💡 Tips for a Complete Profile</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">✓ Add a clear, professional photo to increase trust</li>
+                        <li class="mb-2">✓ Write an engaging bio that shows your accomplishments</li>
+                        <li class="mb-2">✓ Link your LinkedIn to showcase your network and achievements</li>
+                        <li class="mb-2">✓ Be specific about your skills and mentorship focus areas</li>
+                        <li class="mb-2">✓ Update your CTC and designation regularly for credibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.section-header h5 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-check {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.form-check:hover {
+    background: #e9ecef;
+}
+
+.form-check-input {
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.25rem;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,447 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .resume-container {
+        max-width: 1000px;
+        margin: 20px auto;
+        background: white;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .resume-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    
+    .resume-header h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+    }
+    
+    .resume-header p {
+        margin: 5px 0 0 0;
+        font-size: 14px;
+        opacity: 0.9;
+    }
+    
+    .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255,255,255,0.3);
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+    
+    .contact-info a {
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .resume-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+    
+    .resume-left {
+        background: #f8f9fa;
+        padding: 30px;
+        border-right: 2px solid #e9ecef;
+    }
+    
+    .resume-right {
+        padding: 30px;
+    }
+    
+    .section {
+        margin-bottom: 25px;
+    }
+    
+    .section-title {
+        background: #667eea;
+        color: white;
+        padding: 10px 15px;
+        margin: 0 -30px 15px -30px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    
+    .resume-left .section-title {
+        margin: 0 -30px 15px -30px;
+        background: #667eea;
+    }
+    
+    .resume-right .section-title {
+        margin: 0 -30px 15px -30px;
+        background: #667eea;
+    }
+    
+    .entry {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .entry:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    
+    .entry-title {
+        font-weight: 700;
+        color: #333;
+        font-size: 14px;
+    }
+    
+    .entry-subtitle {
+        color: #667eea;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    
+    .entry-meta {
+        color: #666;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+    
+    .entry-content {
+        color: #555;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-top: 5px;
+    }
+    
+    .skill-category {
+        font-weight: 700;
+        color: #333;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+    
+    .skill-items {
+        color: #666;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+    
+    .professional-summary {
+        color: #555;
+        font-size: 13px;
+        line-height: 1.6;
+        font-style: italic;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .btn-primary {
+        background: #667eea;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: #5568d3;
+    }
+    
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+    
+    .btn-secondary:hover {
+        background: #5a6268;
+    }
+    
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+    
+    .btn-success:hover {
+        background: #218838;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+    }
+    
+    .empty-state p {
+        margin: 10px 0;
+    }
+    
+    .link-badge {
+        display: inline-block;
+        background: #e9ecef;
+        color: #667eea;
+        padding: 4px 8px;
+        border-radius: 3px;
+        font-size: 11px;
+        text-decoration: none;
+        margin-top: 5px;
+    }
+    
+    .link-badge:hover {
+        background: #dee2e6;
+    }
+    
+    /* Print styles */
+    @media print {
+        body {
+            background: white;
+        }
+        
+        .action-buttons {
+            display: none;
+        }
+        
+        .resume-container {
+            max-width: 100%;
+            box-shadow: none;
+            margin: 0;
+        }
+        
+        .resume-body {
+            grid-template-columns: 35% 65%;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .resume-body {
+            grid-template-columns: 1fr;
+        }
+        
+        .resume-left {
+            border-right: none;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .contact-info {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="resume-container">
+    <!-- HEADER -->
+    <div class="resume-header">
+        <h1>{{ current_user.full_name }}</h1>
+        <p class="resume-header-subtitle">{{ student.branch if student else 'Engineering Student' }} | {{ student.usn if student else '' }} | {{ student.passout_year if student else '' }}</p>
+        <div class="contact-info">
+            <span>📧 {{ current_user.email }}</span>
+            {% if student and student.phone %}<span>📱 {{ student.phone }}</span>{% endif %}
+            {% if student and student.linkedin_url %}<a href="{{ student.linkedin_url }}" target="_blank">🔗 LinkedIn</a>{% endif %}
+            {% if student and student.github_url %}<a href="{{ student.github_url }}" target="_blank">💻 GitHub</a>{% endif %}
+            {% if student and student.portfolio_url %}<a href="{{ student.portfolio_url }}" target="_blank">🌐 Portfolio</a>{% endif %}
+        </div>
+    </div>
+    
+    <!-- TWO-COLUMN BODY -->
+    <div class="resume-body">
+        <!-- LEFT COLUMN (Grey Background) -->
+        <div class="resume-left">
+            <!-- PROFESSIONAL SUMMARY -->
+            {% if student and student.professional_summary %}
+            <div class="section">
+                <div class="section-title">⭐ PROFESSIONAL SUMMARY</div>
+                <p class="professional-summary">{{ student.professional_summary }}</p>
+            </div>
+            {% endif %}
+            
+            <!-- EDUCATION -->
+            <div class="section">
+                <div class="section-title">🎓 EDUCATION</div>
+                {% if student and student.additional_education %}
+                    {% for edu in (student.additional_education | fromjson) %}
+                    <div class="entry">
+                        <div class="entry-title">{{ edu.degree }}</div>
+                        <div class="entry-subtitle">{{ edu.institution }}</div>
+                        <div class="entry-meta">{{ edu.start_year }} - {{ edu.end_year }} • {{ edu.grade }}</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="entry">
+                        <div class="entry-title">{{ student.branch if student else 'Engineering' }}</div>
+                        <div class="entry-subtitle">YCI Engineering Institute</div>
+                        <div class="entry-meta">Graduation: {{ student.passout_year if student else '2026' }}</div>
+                        <div class="entry-meta">CGPA: {{ student.cgpa if student else 'N/A' }}/10.0</div>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- SKILLS -->
+            {% if student and student.technical_skills %}
+            <div class="section">
+                <div class="section-title">🛠️ SKILLS</div>
+                {% for skill_group in (student.technical_skills | fromjson) %}
+                <div class="entry">
+                    <div class="skill-category">{{ skill_group.category }}</div>
+                    <div class="skill-items">{{ skill_group.skills }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- LANGUAGES -->
+            {% if student and student.languages %}
+            <div class="section">
+                <div class="section-title">🌐 LANGUAGES</div>
+                {% for lang in (student.languages | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ lang.name }}</div>
+                    <div class="entry-meta">{{ lang.proficiency }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- CERTIFICATIONS -->
+            {% if student and student.detailed_certifications %}
+            <div class="section">
+                <div class="section-title">📜 CERTIFICATIONS</div>
+                {% for cert in (student.detailed_certifications | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ cert.name }}</div>
+                    <div class="entry-meta">{{ cert.issuer }}{% if cert.date %} | {{ cert.date }}{% endif %}</div>
+                    {% if cert.url %}
+                    <a href="{{ cert.url }}" target="_blank" class="link-badge">View Certificate</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- RIGHT COLUMN (White Background) -->
+        <div class="resume-right">
+            <!-- WORK EXPERIENCE -->
+            {% if student and student.work_experience %}
+            <div class="section">
+                <div class="section-title">💼 WORK EXPERIENCE</div>
+                {% for exp in (student.work_experience | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ exp.title }}</div>
+                    <div class="entry-subtitle">{{ exp.company }}</div>
+                    <div class="entry-meta">📅 {{ exp.duration }}</div>
+                    {% if exp.description %}
+                    <div class="entry-content">
+                        {% for line in exp.description.split('\n') %}
+                            {% if line.strip() %}{{ line.strip() }}<br>{% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- INTERNSHIPS -->
+            {% if student and student.internships %}
+            <div class="section">
+                <div class="section-title">🎓 INTERNSHIPS</div>
+                {% for intern in (student.internships | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ intern.title }}</div>
+                    <div class="entry-subtitle">{{ intern.company }}</div>
+                    <div class="entry-meta">📅 {{ intern.duration }}</div>
+                    {% if intern.description %}
+                    <div class="entry-content">
+                        {% for line in intern.description.split('\n') %}
+                            {% if line.strip() %}{{ line.strip() }}<br>{% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- PROJECTS -->
+            {% if student and student.detailed_projects %}
+            <div class="section">
+                <div class="section-title">🚀 PROJECTS</div>
+                {% for proj in (student.detailed_projects | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ proj.name }}</div>
+                    <div class="entry-meta">Tech: {{ proj.technologies }}</div>
+                    {% if proj.description %}
+                    <div class="entry-content">{{ proj.description }}</div>
+                    {% endif %}
+                    {% if proj.link %}
+                    <a href="{{ proj.link }}" target="_blank" class="link-badge">View Project</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- ACHIEVEMENTS -->
+            {% if student and student.achievements %}
+            <div class="section">
+                <div class="section-title">🏆 ACHIEVEMENTS</div>
+                {% for ach in (student.achievements | fromjson) %}
+                <div class="entry">
+                    <div class="entry-title">{{ ach.title }}</div>
+                    {% if ach.year %}
+                    <div class="entry-meta">{{ ach.year }}</div>
+                    {% endif %}
+                    {% if ach.description %}
+                    <div class="entry-content">{{ ach.description }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- EMPTY STATE -->
+            {% if not (student and (student.work_experience or student.internships or student.detailed_projects or student.achievements)) %}
+            <div class="empty-state">
+                <p>📝 No experience or achievements added yet</p>
+                <p>Click "Edit Resume" to add more details</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons" style="padding: 20px; background: #f8f9fa; border-top: 1px solid #e9ecef;">
+        <a href="/student/resume/builder" class="btn btn-secondary">✏️ Edit Resume</a>
+        <a href="/student/resume/download" class="btn btn-success">⬇️ Download PDF</a>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+        <a href="/student/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

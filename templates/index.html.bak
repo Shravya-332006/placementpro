@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Empowering Careers</h1>
+    <p class="lead">Integrated Campus Career Suite for YIT</p>
+</div>
+<div class="row g-4 text-center">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h3>Student</h3>
+            <p>Build your Resume Wizard profile.</p>
+            <a href="/login" class="btn btn-primary">Enter Portal</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h3>TPO Admin</h3>
+            <p>Access the Criteria Engine.</p>
+            <a href="/login" class="btn btn-dark">Admin Login</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm border-0">
+            <h3>Alumni</h3>
+            <p>Referrals & Mentorship.</p>
+            <a href="/login" class="btn btn-outline-primary">Connect</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

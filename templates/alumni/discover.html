@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="referrals-tab" data-bs-toggle="tab" 
+                    data-bs-target="#referrals" type="button" role="tab">
+                <i class="fas fa-briefcase"></i> Job Referrals
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="mentors-tab" data-bs-toggle="tab" 
+                    data-bs-target="#mentors" type="button" role="tab">
+                <i class="fas fa-user-tie"></i> Mentors
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="events-tab" data-bs-toggle="tab" 
+                    data-bs-target="#events" type="button" role="tab">
+                <i class="fas fa-calendar-alt"></i> Networking Events
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Job Referrals Tab -->
+        <div class="tab-pane fade show active" id="referrals" role="tabpanel">
+            <h3 class="mb-4">Job Referrals from Alumni</h3>
+            
+            {% if referrals %}
+            <div class="row g-3">
+                {% for referral in referrals %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ referral.company_name }}</h5>
+                            <p class="card-text small mb-2">
+                                <strong>{{ referral.job_title }}</strong>
+                            </p>
+                            <p class="card-text small text-muted">{{ referral.description[:100] }}...</p>
+                            
+                            <div class="row g-2 mb-3">
+                                <div class="col-auto">
+                                    <small class="badge bg-light text-dark">
+                                        Min: {{ referral.min_cgpa }} CGPA
+                                    </small>
+                                </div>
+                                <div class="col-auto">
+                                    <small class="badge bg-light text-dark">
+                                        {{ referral.applications_count }} Applied
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                {% if referral.job_link %}
+                                <a href="{{ referral.job_link }}" target="_blank" class="btn btn-sm btn-outline-primary flex-grow-1">
+                                    <i class="fas fa-external-link-alt"></i> View Job
+                                </a>
+                                {% endif %}
+                                <button onclick="applyForReferral('{{ referral.id }}');" 
+                                        class="btn btn-sm btn-primary flex-grow-1">
+                                    <i class="fas fa-user-plus"></i> Apply
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light text-muted small">
+                            Posted by {{ referral.alumni.user.full_name }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No active job referrals at the moment.
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Mentors Tab -->
+        <div class="tab-pane fade" id="mentors" role="tabpanel">
+            <h3 class="mb-4">Alumni Mentors</h3>
+            
+            {% if mentors %}
+            <div class="row g-3">
+                {% for mentor in mentors %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="card-title">{{ mentor.user.full_name }}</h5>
+                                    <p class="text-muted small mb-0">{{ mentor.current_designation }}</p>
+                                </div>
+                            </div>
+
+                            <p class="card-text small">
+                                <strong>{{ mentor.current_company }}</strong><br>
+                                <span class="text-muted">{{ mentor.years_of_experience }} years exp.</span>
+                            </p>
+
+                            {% if mentor.bio %}
+                            <p class="card-text small mb-3">{{ mentor.bio[:80] }}...</p>
+                            {% endif %}
+
+                            <div class="mb-3">
+                                <small class="badge bg-light text-dark">
+                                    <i class="fas fa-clock"></i> {{ mentor.mentorship_slots|length }} Slots Available
+                                </small>
+                                {% if mentor.linkedin_url %}
+                                <a href="{{ mentor.linkedin_url }}" target="_blank" class="badge bg-info text-white">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </a>
+                                {% endif %}
+                            </div>
+
+                            <a href="{{ url_for('alumni.mentor_profile', mentor_id=mentor.id) }}" 
+                               class="btn btn-primary w-100 btn-sm">
+                                <i class="fas fa-arrow-right"></i> View Profile & Book
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No mentors available at the moment.
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Networking Events Tab -->
+        <div class="tab-pane fade" id="events" role="tabpanel">
+            <h3 class="mb-4">Alumni Networking Events</h3>
+            
+            {% if events %}
+            <div class="row g-3">
+                {% for event in events %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ event.title }}</h5>
+                            <p class="text-muted small mb-2">
+                                <i class="fas fa-{{ 'video' if event.is_online else 'map-marker-alt' }}"></i>
+                                {{ 'Online' if event.is_online else event.location }}
+                            </p>
+
+                            {% if event.description %}
+                            <p class="card-text small">{{ event.description[:80] }}...</p>
+                            {% endif %}
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-auto">
+                                    <small class="badge bg-light text-dark">
+                                        <i class="fas fa-calendar"></i> {{ event.event_date.strftime('%d %b') }}
+                                    </small>
+                                </div>
+                                <div class="col-auto">
+                                    <small class="badge bg-light text-dark">
+                                        <i class="fas fa-users"></i> {{ event.registrations|length }}/{{ event.max_participants or '∞' }}
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                {% if event.meeting_link %}
+                                <a href="{{ event.meeting_link }}" target="_blank" 
+                                   class="btn btn-sm btn-outline-primary flex-grow-1">
+                                    <i class="fas fa-video"></i> Join
+                                </a>
+                                {% endif %}
+                                <button onclick="registerForEvent('{{ event.id }}');" 
+                                        class="btn btn-sm btn-success flex-grow-1">
+                                    <i class="fas fa-check"></i> Register
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light text-muted small">
+                            By {{ event.organizer.user.full_name if event.organizer else 'Alumni' }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No upcoming events at the moment.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+function applyForReferral(referralId) {
+    if (!confirm('Apply for this job referral?')) return;
+    
+    fetch(`/alumni/referral/${referralId}/apply`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showAlert('Applied successfully!', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showAlert(data.error || 'Error applying', 'danger');
+        }
+    })
+    .catch(error => {
+        showAlert('Error: ' + error, 'danger');
+    });
+}
+
+function registerForEvent(eventId) {
+    if (!confirm('Register for this event?')) return;
+    
+    fetch(`/alumni/event/${eventId}/register`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showAlert('Registered successfully!', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showAlert(data.error || 'Error registering', 'danger');
+        }
+    })
+    .catch(error => {
+        showAlert('Error: ' + error, 'danger');
+    });
+}
+
+function showAlert(message, type) {
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+    alert.style.zIndex = '9999';
+    alert.style.maxWidth = '400px';
+    alert.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(alert);
+    setTimeout(() => alert.remove(), 5000);
+}
+</script>
+{% endblock %}

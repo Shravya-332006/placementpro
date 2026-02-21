@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-container" style="max-width: 550px;">
+    <div class="content-wrapper">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="color: #FFD700;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+        </div>
+        <h1 class="title">Alumni Portal</h1>
+        <p class="subtitle">Join the Alumni Network</p>
+
+        <div class="form-container">
+            <h2 class="form-title">Create Alumni Account</h2>
+            <form method="POST">
+                <div class="input-group">
+                    <label for="name">👤 Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">📧 Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">🔐 Password</label>
+                    <input type="password" id="password" name="password" placeholder="Min 8 characters" required minlength="8">
+                    <small style="color: rgba(255,255,255,0.7); margin-top: 4px; display: block;">Use uppercase, lowercase, numbers & special characters</small>
+                </div>
+
+                <!-- Security Question Section -->
+                <div style="background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.2); border-radius: 10px; padding: 14px; margin-top: 14px;">
+                    <h3 style="margin-top: 0; font-size: 0.95rem; color: #4caf50;">🔒 Security Question</h3>
+                    <p style="margin: 8px 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">For account recovery in case you forget your password</p>
+                    
+                    <div class="input-group" style="margin-top: 12px;">
+                        <label for="security_question">Select Security Question</label>
+                        <select id="security_question" name="security_question" required>
+                            <option value="">-- Choose a question --</option>
+                            {% for question in security_questions %}
+                                <option value="{{ question }}">{{ question }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="security_answer">Your Answer</label>
+                        <input type="text" id="security_answer" name="security_answer" placeholder="Answer your security question" required>
+                        <small style="color: rgba(255,255,255,0.7); margin-top: 4px; display: block;">This answer is case-insensitive and must be memorable</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Create Alumni Account</button>
+            </form>
+        </div>
+
+        <div class="footer-links">
+            <span>Already have an account?</span>
+            <a href="{{ url_for('alumni_login') }}">Sign in here</a>
+        </div>
+
+        <!-- Benefits Section -->
+        <div style="background: rgba(33,150,243,0.1); border: 1px solid rgba(33,150,243,0.3); border-radius: 10px; padding: 14px; margin-top: 20px; font-size: 0.85rem;">
+            <p style="margin: 0; color: rgba(255,255,255,0.85);">
+                <strong>🎓 Alumni Benefits:</strong><br>
+                • Help students through job referrals<br>
+                • Build mentorship relationships<br>
+                • Conduct mock interviews<br>
+                • Network with fellow alumni
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .glass-container input[required]::after {
+        display: none;
+    }
+</style>
+{% endblock %}

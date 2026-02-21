@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero Section with Glassmorphism -->
+<section class="premium-hero">
+    <div class="hero-gradient-overlay"></div>
+    <div class="hero-blur-bg"></div>
+    
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+            <!-- Left Column: Headline & CTA -->
+            <div class="col-lg-6 pe-lg-5">
+                <div class="hero-text-group">
+                    <div class="hero-badge">
+                        <span class="badge-icon">✨</span>
+                        <span>Smart Placement Platform</span>
+                    </div>
+                    
+                    <h1 class="hero-headline">
+                        Your Career<br>
+                        <span class="gradient-text">Deserves Better</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Revolutionize placement management with intelligent filtering, seamless scheduling, and data-driven insights. Built for students, TPOs, and alumni who demand excellence.
+                    </p>
+                    
+                    <div class="hero-cta-group">
+                        <a href="/login" class="btn-primary-large">
+                            <span class="btn-icon">🚀</span>
+                            Get Started
+                        </a>
+                        <a href="/register" class="btn-secondary-large">
+                            <span class="btn-icon">📝</span>
+                            Create Account
+                        </a>
+                    </div>
+                    
+                    <div class="hero-trust-badges">
+                        <div class="trust-badge">
+                            <span class="trust-icon">⚡</span>
+                            <span>Lightning Fast</span>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="trust-icon">🔒</span>
+                            <span>Secure & Reliable</span>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="trust-icon">🎯</span>
+                            <span>Mission Critical</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Premium Role Cards -->
+            <div class="col-lg-6 ps-lg-5">
+                <div class="role-cards-container">
+                    <!-- Student Card -->
+                    <div class="premium-role-card student-card">
+                        <div class="card-shine"></div>
+                        <div class="card-glow student-glow"></div>
+                        
+                        <div class="card-icon student-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M3 12c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2M5 17h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2z"/>
+                                <path d="M12 7v10"/>
+                            </svg>
+                        </div>
+                        
+                        <h3 class="card-title">For Students</h3>
+                        <p class="card-description">Build your professional profile, generate stunning resumes, and discover placements tailored to your qualifications.</p>
+                        
+                        <div class="card-features">
+                            <span class="feature-tag">📋 Smart Profile</span>
+                            <span class="feature-tag">📄 AI Resume</span>
+                            <span class="feature-tag">🎯 Match Engine</span>
+                        </div>
+                        
+                        <a href="/login" class="btn-card-primary">Enter Student Portal →</a>
+                    </div>
+                    
+                    <!-- TPO Card -->
+                    <div class="premium-role-card tpo-card">
+                        <div class="card-shine"></div>
+                        <div class="card-glow tpo-glow"></div>
+                        
+                        <div class="card-icon tpo-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                                <path d="M9 11h6"/>
+                                <path d="M12 8v6"/>
+                            </svg>
+                        </div>
+                        
+                        <h3 class="card-title">For TPO Admin</h3>
+                        <p class="card-description">Streamline recruitment drives, set smart criteria, schedule interviews, and manage the entire placement cycle effortlessly.</p>
+                        
+                        <div class="card-features">
+                            <span class="feature-tag">🏢 Drive Mgmt</span>
+                            <span class="feature-tag">📊 Smart Filter</span>
+                            <span class="feature-tag">📅 Scheduling</span>
+                        </div>
+                        
+                        <a href="/login" class="btn-card-primary">Admin Dashboard →</a>
+                    </div>
+                    
+                    <!-- Alumni Card -->
+                    <div class="premium-role-card alumni-card">
+                        <div class="card-shine"></div>
+                        <div class="card-glow alumni-glow"></div>
+                        
+                        <div class="card-icon alumni-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <polyline points="2 17 12 22 22 17"/>
+                                <polyline points="2 12 12 17 22 12"/>
+                            </svg>
+                        </div>
+                        
+                        <h3 class="card-title">For Alumni</h3>
+                        <p class="card-description">Give back to your college by mentoring students, sharing job referrals, and building a thriving professional network.</p>
+                        
+                        <div class="card-features">
+                            <span class="feature-tag">🤝 Mentoring</span>
+                            <span class="feature-tag">💼 Referrals</span>
+                            <span class="feature-tag">🌐 Network</span>
+                        </div>
+                        
+                        <a href="{{ url_for('alumni_login') }}" class="btn-card-primary">Alumni Portal →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="premium-features py-5">
+    <div class="container">
+        <div class="features-header">
+            <h2 class="features-title">Enterprise-Grade Features</h2>
+            <p class="features-subtitle">Everything you need to revolutionize your placement management</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">⚙️</span>
+                    </div>
+                    <h4 class="feature-title">Smart Criteria Engine</h4>
+                    <p class="feature-text">Intelligent filtering by CGPA, scores, branch, and more. Auto-identify eligible students in seconds.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">📅</span>
+                    </div>
+                    <h4 class="feature-title">Interview Scheduler</h4>
+                    <p class="feature-text">Conflict-free scheduling with real-time slot management. No double bookings, seamless experience.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">📢</span>
+                    </div>
+                    <h4 class="feature-title">Smart Notifications</h4>
+                    <p class="feature-text">Instant eligibility alerts and interview confirmations. Keep everyone informed and engaged.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4 mt-2">
+            <!-- Feature 4 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">📊</span>
+                    </div>
+                    <h4 class="feature-title">Analytics Dashboard</h4>
+                    <p class="feature-text">Real-time insights and detailed reports. Track drives, placements, and engagement metrics.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+            
+            <!-- Feature 5 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">🔐</span>
+                    </div>
+                    <h4 class="feature-title">Enterprise Security</h4>
+                    <p class="feature-text">Role-based access control and encrypted data. Your information stays safe and secure.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+            
+            <!-- Feature 6 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-card-shine"></div>
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">🚀</span>
+                    </div>
+                    <h4 class="feature-title">Lightning Performance</h4>
+                    <p class="feature-text">Sub-second response times and cloud-ready infrastructure. Built for scale.</p>
+                    <div class="feature-accent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="premium-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Transform Your Placement Process?</h2>
+            <p class="cta-subtitle">Join hundreds of students and institutions already using PlacementPro</p>
+            <div class="cta-buttons">
+                <a href="/register" class="btn-primary-large">Start Your Journey</a>
+                <a href="/help" class="btn-secondary-large">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

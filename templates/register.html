@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-container" style="max-width: 550px;">
+    <div class="content-wrapper">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+        </div>
+        <h1 class="title">PlacementPro</h1>
+        <p class="subtitle">Create your account</p>
+
+        <div class="form-container">
+            <h2 class="form-title">Register</h2>
+            <form method="POST">
+                <div class="input-group">
+                    <label for="name">👤 Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">📧 Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">🔐 Password</label>
+                    <input type="password" id="password" name="password" placeholder="Min 8 characters" required minlength="8">
+                    <small style="color: rgba(255,255,255,0.7); margin-top: 4px; display: block;">Use uppercase, lowercase, numbers & special characters</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="role">👨‍💼 Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="student">Student</option>
+                        <option value="alumni">Alumni</option>
+                        <option value="admin">Admin (Requires Permission)</option>
+                    </select>
+                </div>
+
+                <!-- Security Question Section -->
+                <div style="background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.2); border-radius: 10px; padding: 14px; margin-top: 14px;">
+                    <h3 style="margin-top: 0; font-size: 0.95rem; color: #4caf50;">🔒 Security Question</h3>
+                    <p style="margin: 8px 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">For account recovery in case you forget your password</p>
+                    
+                    <div class="input-group" style="margin-top: 12px;">
+                        <label for="security_question">Select Security Question</label>
+                        <select id="security_question" name="security_question" required>
+                            <option value="">-- Choose a question --</option>
+                            {% for question in security_questions %}
+                                <option value="{{ question }}">{{ question }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="security_answer">Your Answer</label>
+                        <input type="text" id="security_answer" name="security_answer" placeholder="Answer your security question" required>
+                        <small style="color: rgba(255,255,255,0.7); margin-top: 4px; display: block;">This answer is case-insensitive and must be memorable</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Create Account</button>
+            </form>
+        </div>
+
+        <div class="footer-links">
+            <span>Already have an account?</span>
+            <a href="/login">Sign in here</a>
+        </div>
+
+        <!-- Info Box -->
+        <div style="background: rgba(33,150,243,0.1); border: 1px solid rgba(33,150,243,0.3); border-radius: 10px; padding: 14px; margin-top: 20px; font-size: 0.85rem;">
+            <p style="margin: 0; color: rgba(255,255,255,0.85);">
+                <strong>ℹ️ Security Info:</strong><br>
+                Your security question is essential for account recovery. Make sure to choose an answer only you would know and remember it carefully.
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .glass-container input[required]::after {
+        display: none;
+    }
+</style>
+{% endblock %}

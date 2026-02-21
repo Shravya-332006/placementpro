@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="mb-4">👁️ Interview Schedule</h2>
+    <h4 class="text-muted mb-4">{{ drive.company_name }} - {{ drive.position }} ({{ drive.package }})</h4>
+
+    {% if interviews %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">📋 Complete Interview Schedule</h5>
+            <span class="badge bg-primary">{{ interviews|length }} Interviews</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Time Slot</th>
+                            <th>USN</th>
+                            <th>Student Name</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Venue</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for slot in interviews %}
+                        <tr>
+                            <td><strong>{{ loop.index }}</strong></td>
+                            <td>{{ slot.interview_time.strftime('%d-%b-%Y %H:%M') }}</td>
+                            <td><strong>{{ slot.student.usn }}</strong></td>
+                            <td>{{ slot.student.user.full_name }}</td>
+                            <td>{{ slot.student.branch }}</td>
+                            <td><span class="badge bg-success">{{ slot.student.cgpa }}</span></td>
+                            <td>{{ slot.venue }}</td>
+                            <td>
+                                {% if slot.status == 'scheduled' %}
+                                    <span class="badge bg-info">Scheduled</span>
+                                {% elif slot.status == 'completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Total Interviews</h6>
+                    <h2 class="mb-0">{{ interviews|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Scheduled</h6>
+                    <h2 class="mb-0">{{ interviews|selectattr('status', 'equalto', 'scheduled')|list|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Completed</h6>
+                    <h2 class="mb-0">{{ interviews|selectattr('status', 'equalto', 'completed')|list|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Cancelled</h6>
+                    <h2 class="mb-0">{{ interviews|selectattr('status', 'equalto', 'cancelled')|list|length }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="alert alert-warning">
+        <strong>⚠️ No interviews scheduled yet.</strong>
+        <a href="/admin/schedule-interviews/{{ drive.id }}" class="btn btn-sm btn-warning ms-2">Schedule Interviews</a>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="/admin/dashboard" class="btn btn-secondary btn-lg">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

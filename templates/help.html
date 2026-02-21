@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">🤖 PlacementBot Guide</h1>
+    
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group sticky-top" style="top: 20px;">
+                <a href="#overview" class="list-group-item list-group-item-action active">Overview</a>
+                <a href="#eligibility" class="list-group-item list-group-item-action">Check Eligibility</a>
+                <a href="#company-details" class="list-group-item list-group-item-action">Company Details</a>
+                <a href="#companies" class="list-group-item list-group-item-action">Companies Info</a>
+                <a href="#faqs" class="list-group-item list-group-item-action">FAQs</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <!-- Overview Section -->
+            <section id="overview" class="mb-5">
+                <h2>Overview</h2>
+                <p>PlacementBot is an AI chatbot that helps you with:</p>
+                <ul>
+                    <li>✅ Check your eligibility for placement companies</li>
+                    <li>📋 View company criteria and requirements</li>
+                    <li>❓ Get answers to placement FAQs</li>
+                    <li>💼 Learn about package details and positions</li>
+                </ul>
+                <div class="alert alert-info">
+                    <strong>Where to find it:</strong> Look for the 💬 button at the bottom-right corner of any page!
+                </div>
+            </section>
+
+            <!-- Eligibility Check Section -->
+            <section id="eligibility" class="mb-5">
+                <h2>🎯 Check Your Eligibility</h2>
+                <p>Get instant feedback on which companies you're eligible for based on your academic performance.</p>
+                
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Step 1: Initiate Eligibility Check</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Type any of these in the chatbot:</p>
+                        <ul>
+                            <li><code>"check my eligibility"</code></li>
+                            <li><code>"am I eligible"</code></li>
+                            <li><code>"eligibility check"</code></li>
+                        </ul>
+                        <p class="text-muted mb-0">Bot will ask you to provide your details.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Step 2: Provide Your Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>The bot will guide you to enter in this format:</p>
+                        <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; margin-bottom: 15px;">
+                            <code>eligibility | BRANCH | 10TH % | 12TH % | CGPA | BACKLOGS | YEAR</code>
+                        </div>
+                        <p><strong>Required Information:</strong></p>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Branch</strong></td>
+                                <td>CSE, ISE, ECE, IT, MECH, CIVIL</td>
+                            </tr>
+                            <tr>
+                                <td><strong>10th %</strong></td>
+                                <td>Your 10th grade percentage (0-100)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>12th %</strong></td>
+                                <td>Your 12th grade percentage (0-100)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CGPA</strong></td>
+                                <td>Your current engineering CGPA (0-10)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Backlogs</strong></td>
+                                <td>Number of active/pending subjects (0, 1, 2, ...)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Year</strong></td>
+                                <td>Your expected passout year (2026, 2027, etc.)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Step 3: View Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>The bot will show:</p>
+                        <ul>
+                            <li>✅ <strong>Companies you're eligible for</strong> - with package and position details</li>
+                            <li>❌ <strong>Companies you're not eligible for</strong> - with reasons why</li>
+                            <li>📅 <strong>Registration deadlines</strong> for each company</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Details Section -->
+            <section id="company-details" class="mb-5">
+                <h2>📋 Get Company Details</h2>
+                <p>Want to learn more about a specific company? Just type the company name in the chatbot!</p>
+                
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">How to Ask About a Company</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Simply type the company name you're interested in:</p>
+                        <ul>
+                            <li><code>"TCS"</code> or <code>"Tata Consultancy Services"</code></li>
+                            <li><code>"Infosys"</code></li>
+                            <li><code>"Wipro"</code></li>
+                            <li><code>"Accenture"</code></li>
+                            <li><code>"Cognizant"</code></li>
+                        </ul>
+                        <p class="text-muted">The bot will instantly show you complete information about that company!</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">What Information You'll Get</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>✅ <strong>Position:</strong> Job title/role</li>
+                            <li>💰 <strong>Package:</strong> Salary LPA</li>
+                            <li>📅 <strong>Registration Deadline:</strong> Last date to register</li>
+                            <li>🎓 <strong>10th/12th Percentage:</strong> Minimum required</li>
+                            <li>📊 <strong>CGPA:</strong> Minimum cutoff</li>
+                            <li>🔄 <strong>Backlogs:</strong> Policy on active backlogs</li>
+                            <li>🏫 <strong>Branches:</strong> Eligible branches</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Companies Section -->
+            <section id="companies" class="mb-5">
+                <h2>🏢 Placement Companies</h2>
+                <p>Here are the companies currently in our placement drive:</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">TCS</div>
+                            <div class="card-body">
+                                <p><strong>Position:</strong> Systems Engineer</p>
+                                <p><strong>Package:</strong> 3.6 LPA</p>
+                                <p><strong>Criteria:</strong></p>
+                                <ul class="small">
+                                    <li>10th: ≥ 60%</li>
+                                    <li>12th: ≥ 60%</li>
+                                    <li>CGPA: ≥ 7.0</li>
+                                    <li>No backlogs</li>
+                                    <li>Branches: CSE, ISE, ECE, IT</li>
+                                </ul>
+                                <p class="text-muted small">📅 Cutoff: 25 March 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">Infosys</div>
+                            <div class="card-body">
+                                <p><strong>Position:</strong> Infosys Certified Associate</p>
+                                <p><strong>Package:</strong> 3.8 LPA</p>
+                                <p><strong>Criteria:</strong></p>
+                                <ul class="small">
+                                    <li>10th: ≥ 65%</li>
+                                    <li>12th: ≥ 65%</li>
+                                    <li>CGPA: ≥ 7.0</li>
+                                    <li>No backlogs</li>
+                                    <li>Branches: CSE, ISE, ECE, IT, MECH</li>
+                                </ul>
+                                <p class="text-muted small">📅 Cutoff: 10 April 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">Wipro</div>
+                            <div class="card-body">
+                                <p><strong>Position:</strong> Project Engineer</p>
+                                <p><strong>Package:</strong> 3.5 LPA</p>
+                                <p><strong>Criteria:</strong></p>
+                                <ul class="small">
+                                    <li>10th: ≥ 60%</li>
+                                    <li>12th: ≥ 60%</li>
+                                    <li>CGPA: ≥ 6.5</li>
+                                    <li>No backlogs</li>
+                                    <li>Branches: CSE, ISE, ECE, IT</li>
+                                </ul>
+                                <p class="text-muted small">📅 Cutoff: 30 March 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">Accenture</div>
+                            <div class="card-body">
+                                <p><strong>Position:</strong> Analyst</p>
+                                <p><strong>Package:</strong> 3.4 LPA</p>
+                                <p><strong>Criteria:</strong></p>
+                                <ul class="small">
+                                    <li>10th: ≥ 55%</li>
+                                    <li>12th: ≥ 55%</li>
+                                    <li>CGPA: ≥ 6.0</li>
+                                    <li>No backlogs</li>
+                                    <li>Branches: CSE, ISE, ECE, IT, CIVIL</li>
+                                </ul>
+                                <p class="text-muted small">📅 Cutoff: 5 April 2026</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-dark text-white">Cognizant</div>
+                            <div class="card-body">
+                                <p><strong>Position:</strong> Programmer Trainee</p>
+                                <p><strong>Package:</strong> 3.3 LPA</p>
+                                <p><strong>Criteria:</strong></p>
+                                <ul class="small">
+                                    <li>10th: ≥ 60%</li>
+                                    <li>12th: ≥ 60%</li>
+                                    <li>CGPA: ≥ 6.5</li>
+                                    <li>No backlogs</li>
+                                    <li>Branches: CSE, ISE, IT</li>
+                                </ul>
+                                <p class="text-muted small">📅 Cutoff: 20 March 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQs Section -->
+            <section id="faqs" class="mb-5">
+                <h2>❓ Frequently Asked Questions</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                What's the cutoff for Tier-1 companies?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The general cutoff for Tier-1 companies is 7.5 CGPA with no active backlogs.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                When is the next placement drive?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The next placement drive is scheduled for March 15th, 2026. Company-specific registration deadlines vary.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                How do I generate my resume?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can use the Resume Wizard in your student dashboard to generate a college-standard PDF resume.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                What are the package ranges?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Our placement packages range from 3.3 LPA to 4.5 LPA depending on company and role.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section id="examples">
+                <h2>📝 Examples</h2>
+                
+                <div class="card mb-3">
+                    <div class="card-header bg-warning">
+                        <strong>Example 1: Eligible Student</strong>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Message:</strong></p>
+                        <code style="background: #f5f5f5; padding: 8px; display: block; margin-bottom: 10px;">
+                            eligibility | CSE | 80 | 85 | 8.2 | 0 | 2026
+                        </code>
+                        <p><strong>Result:</strong> Eligible for all companies ✅</p>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-warning">
+                        <strong>Example 2: Partially Eligible</strong>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Message:</strong></p>
+                        <code style="background: #f5f5f5; padding: 8px; display: block; margin-bottom: 10px;">
+                            eligibility | ISE | 65 | 70 | 6.8 | 0 | 2026
+                        </code>
+                        <p><strong>Result:</strong> Eligible for Wipro, Accenture, Cognizant but not TCS/Infosys</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <strong>Example 3: Not Eligible</strong>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Message:</strong></p>
+                        <code style="background: #f5f5f5; padding: 8px; display: block; margin-bottom: 10px;">
+                            eligibility | IT | 55 | 60 | 5.8 | 2 | 2026
+                        </code>
+                        <p><strong>Result:</strong> Not eligible for any company (low CGPA and active backlogs)</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <div class="alert alert-success">
+                <strong>Need more help?</strong> Contact the TPO office at <strong>tpo@yit.edu.in</strong> or visit the 4th floor, Yenepoya Building.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

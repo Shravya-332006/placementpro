@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">🎯 TPO Admin Control Center</h1>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Active Drives</h6>
+                    <h2 class="mb-0">{{ stats.active_drives }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Total Drives</h6>
+                    <h2 class="mb-0">{{ stats.total_drives }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Interviews Scheduled</h6>
+                    <h2 class="mb-0">{{ stats.total_interviews_scheduled }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h6 class="card-title">Notifications Sent</h6>
+                    <h2 class="mb-0">{{ stats.notifications_sent }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Controls Section -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/admin/create-drive" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Create New Recruitment Drive
+                </a>
+                <a href="{{ url_for('admin_password_reset_logs') }}" class="btn btn-danger btn-lg" style="background: linear-gradient(135deg, #f44336, #e91e63);">
+                    <i class="bi bi-shield-lock"></i> 🔐 Security Logs
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recruitment Drives Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">📋 Recruitment Drives Management</h5>
+        </div>
+        <div class="card-body">
+            {% if drives %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Company</th>
+                                <th>Position</th>
+                                <th>Package</th>
+                                <th>Drive Date</th>
+                                <th>Eligible Students</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for drive in drives %}
+                            <tr>
+                                <td><strong>{{ drive.company_name }}</strong></td>
+                                <td>{{ drive.position }}</td>
+                                <td><span class="badge bg-success">{{ drive.package }}</span></td>
+                                <td>{{ drive.drive_date.strftime('%d-%b-%Y') }}</td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {{ drive.eligible_students|length }} students
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="/admin/set-criteria/{{ drive.id }}" class="btn btn-info" title="Set Criteria">
+                                            ⚙️ Criteria
+                                        </a>
+                                        <a href="/admin/filter-eligible/{{ drive.id }}" class="btn btn-primary" title="Filter Students">
+                                            🔍 Filter
+                                        </a>
+                                        <a href="/admin/schedule-interviews/{{ drive.id }}" class="btn btn-warning" title="Schedule Interviews">
+                                            📅 Schedule
+                                        </a>
+                                        <a href="/admin/interviews/{{ drive.id }}" class="btn btn-success" title="View Interviews">
+                                            👁️ View
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0">
+                    <strong>No recruitment drives created yet.</strong>
+                    <a href="/admin/create-drive" class="btn btn-sm btn-info ms-2">Create First Drive</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- System Features Section -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">⚙️ Criteria Engine</h5>
+                    <p class="card-text">Define eligibility constraints (CGPA, backlogs, branches, percentages)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🔍 Auto-Filtering</h5>
+                    <p class="card-text">Automated student filtering based on defined criteria</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📅 Interview Scheduler</h5>
+                    <p class="card-text">Schedule interviews with automatic conflict detection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

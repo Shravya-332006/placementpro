@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="profile-page container py-4">
+    <div class="row gx-4">
+        <!-- Form column -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm rounded-12 border-0 p-0 overflow-hidden">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold mb-3">Complete Your Student Profile</h2>
+                    <p class="text-muted small mb-4">A professional profile helps the Training & Placement Office match you to opportunities.</p>
+
+                    <form method="POST">
+                        <!-- Academic Details Card -->
+                        <div class="card mb-3 shadow-none border-0">
+                            <div class="card-header bg-transparent px-0 pb-0">
+                                <h5 class="mb-2">Academic Details</h5>
+                                <p class="small text-muted mb-2">University identifiers and branch</p>
+                            </div>
+                            <div class="card-body px-0 pt-0">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" name="usn" id="usn" class="form-control form-control-lg rounded-10" placeholder="USN" value="{{ student.usn if student else '' }}" required>
+                                            <label for="usn">USN (Unique Student Number)</label>
+                                            <div class="form-text">Format: 4YI22CS001</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <select name="branch" id="branch" class="form-select form-select-lg rounded-10" required>
+                                                <option value="">Select your branch</option>
+                                                <option value="CSE" {% if student and student.branch == 'CSE' %}selected{% endif %}>Computer Science (CSE)</option>
+                                                <option value="ISE" {% if student and student.branch == 'ISE' %}selected{% endif %}>Info Science (ISE)</option>
+                                                <option value="ECE" {% if student and student.branch == 'ECE' %}selected{% endif %}>Electronics & Comm (ECE)</option>
+                                                <option value="IT" {% if student and student.branch == 'IT' %}selected{% endif %}>Information Tech (IT)</option>
+                                                <option value="MECH" {% if student and student.branch == 'MECH' %}selected{% endif %}>Mechanical (MECH)</option>
+                                                <option value="CIVIL" {% if student and student.branch == 'CIVIL' %}selected{% endif %}>Civil (CIVIL)</option>
+                                            </select>
+                                            <label for="branch">Branch</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Card -->
+                        <div class="card mb-3 shadow-none border-0">
+                            <div class="card-header bg-transparent px-0 pb-0">
+                                <h5 class="mb-2">Academic Performance</h5>
+                                <p class="small text-muted mb-2">Percentages and CGPA</p>
+                            </div>
+                            <div class="card-body px-0 pt-0">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="number" name="tenth_percentage" id="tenth_percentage" class="form-control rounded-10" placeholder="10th %" step="0.01" min="0" max="100" value="{{ student.tenth_percentage if student else '' }}" required>
+                                            <label for="tenth_percentage">10th Grade Percentage</label>
+                                            <div class="form-text">Your 10th standard marks percentage (0-100)</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="number" name="twelfth_percentage" id="twelfth_percentage" class="form-control rounded-10" placeholder="12th %" step="0.01" min="0" max="100" value="{{ student.twelfth_percentage if student else '' }}" required>
+                                            <label for="twelfth_percentage">12th Grade Percentage</label>
+                                            <div class="form-text">Your 12th standard marks percentage (0-100)</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mt-1">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="number" name="cgpa" id="cgpa" class="form-control rounded-10" placeholder="CGPA" step="0.01" min="0" max="10" value="{{ student.cgpa if student else '' }}" required>
+                                            <label for="cgpa">Current CGPA</label>
+                                            <div class="form-text">Current engineering GPA (0-10)</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="number" name="backlogs" id="backlogs" class="form-control rounded-10" placeholder="Active Backlogs" min="0" value="{{ student.backlogs if student else 0 }}" required>
+                                            <label for="backlogs">Active Backlogs</label>
+                                            <div class="form-text">Subjects with arrears</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Info Card -->
+                        <div class="card mb-3 shadow-none border-0">
+                            <div class="card-header bg-transparent px-0 pb-0">
+                                <h5 class="mb-2">Resume & Contact</h5>
+                                <p class="small text-muted mb-2">Skills, projects and certifications</p>
+                            </div>
+                            <div class="card-body px-0 pt-0">
+                                <div class="mb-3 form-floating">
+                                    <input type="number" name="passout_year" id="passout_year" class="form-control rounded-10" placeholder="Passout Year" min="2020" max="2035" value="{{ student.passout_year if student else 2026 }}" required>
+                                    <label for="passout_year">Expected Passout Year</label>
+                                    <div class="form-text">Expected graduation year</div>
+                                </div>
+
+                                <div class="mb-3 form-floating">
+                                    <textarea name="skills" id="skills" class="form-control rounded-10" placeholder="Skills" style="height:70px">{{ student.skills if student else '' }}</textarea>
+                                    <label for="skills">Skills (comma-separated)</label>
+                                    <div class="form-text">Technical skills that will appear on your resume.</div>
+                                </div>
+
+                                <div class="mb-3 form-floating">
+                                    <textarea name="projects" id="projects" class="form-control rounded-10" placeholder="Projects" style="height:90px">{{ student.projects if student else '' }}</textarea>
+                                    <label for="projects">Projects (short bullet points)</label>
+                                </div>
+
+                                <div class="mb-3 form-floating">
+                                    <textarea name="certifications" id="certifications" class="form-control rounded-10" placeholder="Certifications" style="height:60px">{{ student.certifications if student else '' }}</textarea>
+                                    <label for="certifications">Certifications</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info rounded-10">
+                            <strong>💡 Why we need this info:</strong> Your complete profile helps TPO automatically filter your eligibility for recruitment drives based on company criteria.
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-10">
+                                {% if student %}✏️ Update Profile{% else %}✅ Create Profile{% endif %}
+                            </button>
+                            {% if student %}
+                            <a href="/student/resume/builder" class="btn btn-success rounded-10">📄 Build Resume</a>
+                            {% endif %}
+                            <a href="/student/dashboard" class="btn btn-outline-secondary rounded-10">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side panel with faded campus image -->
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="profile-side rounded-12 shadow-sm h-100 overflow-hidden">
+                <div class="side-overlay p-4 h-100 d-flex flex-column justify-content-end">
+                    <h4 class="text-white fw-bold">Your Campus</h4>
+                    <p class="text-white-50 small">Keep your profile updated — top recruiters look for thorough and well-formatted profiles.</p>
+                    <a href="/student/resume/builder" class="btn btn-light btn-sm mt-3">Build Resume</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

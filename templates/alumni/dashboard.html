@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-2">Welcome, {{ alumni_profile.user.full_name }}!</h1>
+            <p class="text-muted">
+                <strong>{{ alumni_profile.current_company }}</strong> | 
+                {{ alumni_profile.current_designation }} | 
+                {{ alumni_profile.years_of_experience }} years
+            </p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('alumni.edit_profile') }}" class="btn btn-outline-primary">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        {% if alumni_profile.is_referrer %}
+        <div class="col-md-3">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-briefcase text-primary" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">{{ stats.job_referrals }}</h5>
+                    <p class="text-muted small">Active Referrals</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-users text-success" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">{{ stats.total_applications }}</h5>
+                    <p class="text-muted small">Total Applications</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if alumni_profile.is_mentor %}
+        <div class="col-md-3">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar text-info" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">{{ stats.mentorship_slots }}</h5>
+                    <p class="text-muted small">Mentorship Slots</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle text-warning" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">{{ stats.mock_interviews_completed }}</h5>
+                    <p class="text-muted small">Interviews Completed</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="col-md-3">
+            <div class="card bg-light border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-handshake text-danger" style="font-size: 2rem;"></i>
+                    <h5 class="mt-3">{{ stats.events_organized }}</h5>
+                    <p class="text-muted small">Events Organized</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% if alumni_profile.is_referrer %}
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.create_referral') }}" class="btn btn-primary w-100">
+                                <i class="fas fa-plus"></i> Post Job Referral
+                            </a>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.referrals_list') }}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-list"></i> View Referrals
+                            </a>
+                        </div>
+                        {% endif %}
+                        
+                        {% if alumni_profile.is_mentor %}
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.create_mentor_slot') }}" class="btn btn-success w-100">
+                                <i class="fas fa-clock"></i> Add Slot
+                            </a>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.mentor_bookings') }}" class="btn btn-outline-success w-100">
+                                <i class="fas fa-calendar-check"></i> Bookings
+                            </a>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.create_event') }}" class="btn btn-info w-100">
+                                <i class="fas fa-users"></i> Host Event
+                            </a>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <a href="{{ url_for('alumni.discover_alumni') }}" class="btn btn-outline-info w-100">
+                                <i class="fas fa-search"></i> Discover Alumni
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        {% if alumni_profile.is_referrer and recent_applications %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Recent Applications</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for app in recent_applications[:5] %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ app.referral.company_name }} - {{ app.referral.job_title }}</h6>
+                                    <p class="text-muted small mb-0">Applied by {{ app.student.user.full_name }}</p>
+                                </div>
+                                <span class="badge bg-{{ 'success' if app.status == 'applied' else 'warning' if app.status == 'shortlisted' else 'danger' }}">
+                                    {{ app.status.title() }}
+                                </span>
+                            </div>
+                            <small class="text-muted">{{ app.applied_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if alumni_profile.is_mentor and recent_bookings %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Upcoming Mentorship Sessions</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for booking in recent_bookings[:5] %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">{{ booking.student.user.full_name }}</h6>
+                                    <p class="text-muted small mb-0">{{ booking.scheduled_date.strftime('%a, %d %b %Y') }} - {{ booking.slot.start_time }}</p>
+                                </div>
+                                <span class="badge bg-{{ 'info' if booking.status == 'booked' else 'success' }}">
+                                    {{ booking.status.title() }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+</style>
+{% endblock %}

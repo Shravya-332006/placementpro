@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Mentor Profile -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body text-center pb-0">
+                    <div class="mb-3">
+                        <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                    border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user text-white" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                    
+                    <h4>{{ mentor.user.full_name }}</h4>
+                    <p class="text-muted mb-1">{{ mentor.current_designation }}</p>
+                    <p class="text-muted fw-bold">{{ mentor.current_company }}</p>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-12">
+                            <small class="badge bg-light text-dark d-block">
+                                <i class="fas fa-briefcase"></i> {{ mentor.years_of_experience }} years experience
+                            </small>
+                        </div>
+                        <div class="col-12">
+                            <small class="badge bg-light text-dark d-block">
+                                <i class="fas fa-graduation-cap"></i>  CTC: {{ mentor.current_ctc or 'Not disclosed' }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Links -->
+                    {% if mentor.linkedin_url %}
+                    <a href="{{ mentor.linkedin_url }}" target="_blank" class="btn btn-sm btn-outline-info">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    {% endif %}
+                    {% if mentor.portfolio_url %}
+                    <a href="{{ mentor.portfolio_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-globe"></i> Portfolio
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="text-center">
+                        <small class="text-muted">Member since {{ mentor.created_at.strftime('%B %Y') }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slots & Booking -->
+        <div class="col-md-8">
+            <!-- Bio -->
+            {% if mentor.bio %}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">About</h5>
+                </div>
+                <div class="card-body">
+                    <p>{{ mentor.bio }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Available Slots -->
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Available Mentorship Slots</h5>
+                </div>
+                <div class="card-body">
+                    {% if slots %}
+                    <div class="row g-3">
+                        {% for slot in slots %}
+                        <div class="col-md-6">
+                            <div class="border rounded p-3">
+                                <h6 class="mb-2">
+                                    <i class="fas fa-calendar"></i> {{ slot.day_of_week }}
+                                </h6>
+                                <p class="mb-2 small">
+                                    <i class="fas fa-clock"></i> {{ slot.start_time }} - {{ slot.end_time }}<br>
+                                    <i class="fas fa-hourglass-half"></i> {{ slot.session_duration_minutes }}min sessions<br>
+                                    <i class="fas fa-globe"></i> {{ slot.timezone }}
+                                </p>
+                                <button onclick="alert('Booking feature coming soon!')" 
+                                        class="btn btn-primary btn-sm w-100">
+                                    <i class="fas fa-calendar-check"></i> Book Slot
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle"></i> No slots available at the moment, check back later!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
